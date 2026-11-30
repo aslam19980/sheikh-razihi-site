@@ -137,5 +137,13 @@ if(act==='play'){var au=document.getElementById('au');au.src=u;au.style.display=
 else if(act==='read'){if(w)w.location=u;else location=u}
 else{var a=document.createElement('a');a.href=u;a.download=b.dataset.name;document.body.appendChild(a);a.click();a.remove()}
 }).catch(function(){if(w)w.close();st.textContent='تعذر التحميل، حاول مرة أخرى.'}).then(function(){b.disabled=false})})});
+
+function esc(x){var d=document.createElement('div');d.textContent=x==null?'':x;return d.innerHTML}
+function jl(u){return fetch(u).then(function(r){return r.ok?r.json():{items:[]}}).catch(function(){return{items:[]}})}
+jl('data/books.json').then(function(d){var by={};(d.items||[]).forEach(function(i){if(i.file)(by[i.category||'أخرى']=by[i.category||'أخرى']||[]).push(i)});
+var bx=document.getElementById('books');Object.keys(by).forEach(function(c){var w=document.createElement('div');w.style.marginTop='26px';w.innerHTML='<h3 class="h3">'+esc(c)+'</h3>'+by[c].map(function(i){var u=esc(i.file);return '<div class="track" style="margin-bottom:12px"><div class="tt">'+esc(i.title)+'</div><div class="ts">'+esc(i.author)+'</div><div class="bt"><a class="bn" href="'+u+'" target="_blank" rel="noopener" style="text-decoration:none">قراءة</a><a class="bn o" href="'+u+'" download style="text-decoration:none">تحميل</a></div></div>'}).join('');bx.appendChild(w)})});
+jl('data/audio.json').then(function(d){var l=document.getElementById('lect'),a=document.getElementById('audio');var by={};(d.items||[]).forEach(function(i){if(i.file)(by[i.category||'المحاضرات']=by[i.category||'المحاضرات']||[]).push(i)});
+Object.keys(by).forEach(function(c){var w=c==='المحاضرات'?l:document.createElement('div');if(w!==l){w.style.marginTop='26px';w.innerHTML='<h3 class="h3">'+esc(c)+'</h3>';a.appendChild(w)}
+by[c].forEach(function(i){var u=esc(i.file),t=document.createElement('div');t.className='track';t.style.marginTop='12px';t.innerHTML='<div class="tt">'+esc(i.title)+'</div><div class="ts">'+esc(i.speaker)+'</div><audio controls preload="none" src="'+u+'" style="width:100%"></audio><div class="bt"><a class="bn o" href="'+u+'" download style="text-decoration:none">تحميل</a></div>';w.appendChild(t)})})});
 })();
 </script></body></html>
