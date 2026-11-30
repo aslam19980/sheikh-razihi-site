@@ -1,0 +1,43 @@
+backend:
+  name: github
+  repo: aslam19980/sheikh-razihi-site
+  branch: main
+locale: ar
+media_folder: uploads
+public_folder: /sheikh-razihi-site/uploads
+collections:
+  - name: library
+    label: المكتبة
+    files:
+      - name: books
+        label: الكتب
+        file: data/books.json
+        fields:
+          - label: الكتب
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: العنوان, name: title, widget: string }
+              - { label: المؤلف, name: author, widget: string, required: false }
+              - label: التصنيف
+                name: category
+                widget: select
+                options: [الحديث وعلومه, الفقه, العقيدة, التفسير وعلوم القرآن, أصول الفقه, السيرة والتاريخ, اللغة العربية, التزكية والرقائق]
+              - { label: ملف الكتاب (PDF), name: file, widget: file }
+      - name: audio
+        label: الصوتيات
+        file: data/audio.json
+        fields:
+          - label: المقاطع
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: العنوان, name: title, widget: string }
+              - { label: المتحدث, name: speaker, widget: string, required: false }
+              - label: القسم
+                name: category
+                widget: select
+                options: [المحاضرات, الخطب, المواعظ, التلاوات, الفتاوى الصوتية]
+              - { label: الملف الصوتي, name: file, widget: file }
